@@ -1,0 +1,16 @@
+{
+  "name": "sdk-error-doctor",
+  "version": "0.1.0",
+  "description": "Audit SDKs for developer-friendly error handling: typed errors, error codes, HTTP status mapping, retry hints, examples, and troubleshooting docs.",
+  "type": "module",
+  "bin": { "sdk-error-doctor": "./bin/sdk-error-doctor.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node bin/sdk-error-doctor.js examples/good --profile strict --fail-on-warning && sh -c 'node bin/sdk-error-doctor.js examples/bad --fail-on-error >/tmp/sdk-error-bad.txt; test $? -eq 1'"
+  },
+  "keywords": ["sdk", "errors", "developer-experience", "api", "retry", "typescript", "cli"],
+  "author": "funnyhcat-dotcom",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "examples", "docs", "README.md", "LICENSE"]
+}
